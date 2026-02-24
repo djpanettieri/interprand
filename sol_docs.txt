@@ -1,4 +1,4 @@
-Interpretted Opcode Language; *.iol
+Interpretted Operand Language; *.iol
 
 $ - Commented line.
 
