@@ -1,0 +1,69 @@
+Interpretted Opcode Language; *.iol
+
+$ - Commented line.
+
+    -- Stack Management --
+PUSH - Pushes an element to the top of the stack (opcode literal number)
+LOAD - Pushes value of a variable to the top of the stack (opcode variable_name)
+POP - Removes an element from the top of the stack and returns it (opcode name)
+CLEAR - Pops and discards all elements in the stack (opcode)
+
+    -- Navigation -- 
+LABEL - declares a label, or, break-point (opcode name)
+JMP - Jumps to a label (opcode label)
+JE0 - Jumps to a label if the top of the stack is 0, does not pop (opcode label)
+JE1 - Jumps to a label if the top of the stack is 1, does not pop (opcode label)
+CALL - Jumps to a label and returns to line after CALL once complete, RETURN opcode required for this. (opcode label)
+RETURN - Returns back to a call.
+
+    -- Arithmetic -- 
+ADD - Adds the two top elements of the stack together, removing them and replacing with the sum (opcode)
+SUB - Subtracts the two top elements of the stack, removing them and replacing with the difference (top-1 - top) (opcode)
+
+    -- I/O --
+READ - Takes input and pushes it to the stack
+PRINTVAR - Prints contents of variable (opcode variable_name)
+PRINTSTR - Prints a string literal (opcode string_literal)
+PRINTTOP - Prints the top of the stack, nothing is popped (opcode)
+NEWLINE - Goes to next line (opcode)
+
+    -- Memory Management --
+DEC - Declare a variable in the memory dictionary (opcode name)
+ASN - Assign a literal value to a variable, value is overwritten if already assigned. (opcode value name)
+RMV - Removes a variable and its value from memory entirely, user can re-create with DEC again later if needed (opcode name)
+
+    -- Logic Control --
+HALT - Signal that the program has ended.
+
+    -- Conventions -- 
+~ used to denote private labels, similar to __ in python
+
+Odd or Even example program:
+
+    $Declare a variable "SUB1" and have the user assign a value to it
+
+    LABEL MAIN>
+    DEC SUB1
+    READ
+    POP SUB1
+    LOAD SUB1
+
+    $At this point, the inputted value exists on the top of the stack, and in variable SUB1
+
+    $Subroutine that determines if the value assigned to SUB1 is even or odd
+    LABEL L1>
+    JE0 L2
+    JE1 L3
+    PUSH 2
+    SUB
+    JMP L1
+
+    LABEL L2>
+    PRINTVAR SUB1
+    PRINTSTR " is even."
+    HALT
+
+    LABEL L3>
+    PRINTVAR SUB1
+    PRINTSTR " is odd."
+    HALT
