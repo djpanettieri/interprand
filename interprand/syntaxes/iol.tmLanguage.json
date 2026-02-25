@@ -1,0 +1,45 @@
+{
+    "scopeName": "source.iol",
+    "patterns": [
+        {
+            "name": "comment.line.iol",
+            "match": "^\\$.*"
+        },
+        {
+            "name": "keyword.control.iol",
+            "match": "\\b(JMP|JE0|JE1|CALL|RETURN|HALT|LABEL)\\b"
+        },
+        {
+            "name": "keyword.other.iol",
+            "match": "\\b(PUSH|POP|LOAD|CLEAR|ADD|SUB|READ|DEC|ASN|RMV|IMPORT)\\b"
+        },
+        {
+            "match": "\\b(PRINTSTR|PRINTVAR|PRINTTOP)\\s+(.*)",
+            "captures": {
+                "1": { "name": "support.function.iol" },
+                "2": { "name": "string.unquoted.iol" }
+            }
+        },
+        {
+            "name": "support.function.iol",
+            "match": "\\b(NEWLINE)\\b"
+        },
+        {
+            "match": "\\bLABEL\\s+(\\w+)",
+            "captures": {
+                "1": { "name": "entity.name.function.iol" }
+            }
+        },
+        {
+            "match": "\\b(LOAD|POP|PRINTVAR|RMV)\\s+(\\w+)",
+            "captures": {
+                "1": { "name": "keyword.other.iol" },
+                "2": { "name": "variable.other.iol" }
+            }
+        },
+        {
+            "name": "constant.numeric.iol",
+            "match": "\\b[0-9]+\\b"
+        }
+    ]
+}
